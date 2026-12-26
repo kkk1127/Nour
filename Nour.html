@@ -39,7 +39,6 @@
       touch-action: pan-y;
     }
 
-    /* خلفية جزيئات متطايرة ناعمة */
     #particles-canvas {
       position: fixed;
       inset: 0;
@@ -47,32 +46,28 @@
       z-index: 0;
     }
 
-    /* حاوية الكتاب */
     .book-wrapper {
       position: relative;
       width: min(94vw, 430px);
       height: min(90dvh, 760px);
       transform-style: preserve-3d;
       z-index: 2;
-      /* ظل الكتاب على الطاولة */
-      box-shadow: 0 25px 60px rgba(92, 67, 44, 0.25);
+      box-shadow: 0 25px 60px rgba(92, 67, 44, 0.28);
       border-radius: 22px;
     }
 
-    /* كعب الكتاب (الحافة اليمنى للغة العربية) */
     .book-spine {
       position: absolute;
       right: 0;
       top: 0;
       bottom: 0;
-      width: 14px;
-      background: linear-gradient(to left, rgba(92, 67, 44, 0.22), rgba(140, 106, 74, 0.05) 70%, transparent);
-      z-index: 20;
+      width: 16px;
+      background: linear-gradient(to left, rgba(92, 67, 44, 0.28), rgba(140, 106, 74, 0.08) 70%, transparent);
+      z-index: 25;
       pointer-events: none;
       border-radius: 0 22px 22px 0;
     }
 
-    /* صفحات الكتاب المتراكمة */
     .book {
       position: relative;
       width: 100%;
@@ -83,34 +78,39 @@
     .page {
       position: absolute;
       inset: 0;
-      border-radius: 22px 6px 6px 22px;
       border-radius: 22px;
       overflow: hidden;
-      transform-origin: right center; /* محور التقليب من اليمين مثل الكتاب العربي */
-      transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.4s ease;
+      transform-origin: right center;
+      transition: transform 1.1s cubic-bezier(0.645, 0.045, 0.355, 1);
       backface-visibility: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 26px 24px 22px;
       box-shadow:
-        inset -2px 0 12px rgba(92, 67, 44, 0.08),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+        inset -2px 0 14px rgba(92, 67, 44, 0.09),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.72);
       will-change: transform;
     }
 
-    /* الصفحات المنقلبة (المقروءة) تلتف لليمين */
+    .cover-page {
+      border: 1.5px solid rgba(197, 163, 127, 0.55);
+      box-shadow:
+        inset 0 0 0 6px rgba(255, 255, 255, 0.25),
+        inset 0 0 0 8px rgba(140, 106, 74, 0.22),
+        inset -6px 0 20px rgba(92, 67, 44, 0.14);
+    }
+
     .page.flipped {
-      transform: rotateY(165deg);
+      transform: rotateY(168deg);
       pointer-events: none;
     }
 
-    /* ظل التقليب الداخلي */
     .page::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to left, rgba(60, 40, 20, 0.14), transparent 22%);
+      background: linear-gradient(to left, rgba(60, 40, 20, 0.16), transparent 24%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.6s ease;
@@ -121,7 +121,6 @@
       opacity: 1;
     }
 
-    /* شريط تقدم الصفحات بالأعلى */
     .progress-bar-container {
       position: relative;
       z-index: 8;
@@ -146,23 +145,21 @@
       transition: width 0.35s ease;
     }
 
-    /* شعار علوي بسيط */
     .header-monogram {
       position: relative;
       z-index: 6;
       text-align: center;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .monogram-symbol {
       font-family: 'Amiri', serif;
-      font-size: 42px;
+      font-size: 44px;
       line-height: 1;
       color: var(--accent-bronze);
       text-shadow: 0 4px 10px rgba(140, 106, 74, 0.18);
     }
 
-    /* خلفية الزهور المختلفة لكل صفحة */
     .page-bg {
       position: absolute;
       inset: 0;
@@ -171,10 +168,9 @@
       opacity: 0.92;
     }
 
-    /* محتوى النص */
     .page-content {
       position: relative;
-      z-index: 5;
+      z-index: 20;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -184,13 +180,21 @@
       padding: 12px 10px;
     }
 
-    .slide-title {
+    .cover-title {
       font-family: 'Amiri', serif;
-      font-size: 32px;
+      font-size: 46px;
       font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      text-shadow: 0 4px 14px rgba(140, 106, 74, 0.2);
+    }
+
+    .cover-sub {
+      font-family: 'Reem Kufi', sans-serif;
+      font-size: 16px;
       color: var(--accent-bronze);
-      margin-bottom: 10px;
-      text-shadow: 0 3px 8px rgba(140, 106, 74, 0.12);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
     }
 
     .slide-text {
@@ -203,7 +207,7 @@
 
     .slide-highlight {
       font-family: 'Reem Kufi', sans-serif;
-      font-size: 27px;
+      font-size: 28px;
       color: var(--accent-dark);
       margin-top: 12px;
       background: linear-gradient(120deg, var(--accent-dark), var(--accent-bronze));
@@ -212,10 +216,10 @@
     }
 
     .divider {
-      width: 58px;
+      width: 62px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-      margin: 14px auto;
+      margin: 16px auto;
     }
 
     .date-stamp {
@@ -223,8 +227,8 @@
       font-size: 13px;
       letter-spacing: 4px;
       color: var(--accent-bronze);
-      margin-top: 12px;
-      opacity: 0.8;
+      margin-top: 14px;
+      opacity: 0.82;
       direction: ltr;
     }
 
@@ -234,75 +238,133 @@
       animation: heartbeat 1.6s ease-in-out infinite;
     }
 
-    /* أسفل الصفحة: رقم الصفحة + تلميح التقليب */
-    .page-footer {
+    .open-btn {
       position: relative;
-      z-index: 9;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .btn {
-      background: rgba(255, 253, 249, 0.8);
-      border: 1px solid rgba(140, 106, 74, 0.25);
-      color: var(--accent-dark);
+      z-index: 30;
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--accent-bronze), #6d4f34);
+      color: #fffaf3;
+      border: none;
       font-family: 'Tajawal', sans-serif;
-      font-size: 13.5px;
+      font-size: 16px;
       font-weight: 500;
-      padding: 8px 16px;
+      padding: 13px 34px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: all 0.2s ease;
+      box-shadow: 0 10px 25px rgba(92, 67, 44, 0.28);
+      transition: transform 0.2s ease;
     }
 
-    .btn:active {
+    .open-btn:active {
       transform: scale(0.95);
     }
 
-    .btn:disabled {
-      opacity: 0.3;
-      cursor: default;
+    /* رسالة الابتسامة التفاعلية في الصفحة الأخيرة */
+    .smile-message {
+      min-height: 36px;
+      margin-top: 18px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-bronze), #735439);
+    /* حاوية حركة الزر */
+    .btn-playground {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    /* مربع الرابط التفاعلي */
+    .final-link-box {
+      display: inline-block;
+      position: relative;
+      z-index: 40;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent-bronze), #6d4f34);
       color: #fffaf3;
-      border: none;
-    }
-
-    .page-number {
-      font-size: 13px;
-      color: var(--text-soft);
+      text-decoration: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 17px;
       font-weight: 500;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 250, 243, 0.35);
+      box-shadow: 0 10px 24px rgba(92, 67, 44, 0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+      cursor: pointer;
     }
 
-    /* مناطق لمس مخفية على طرفي الشاشة لتقليب الصفحات كالكتاب */
+    .final-link-box.pos-1 {
+      position: fixed;
+      top: 52px;
+      right: 26px;
+      z-index: 99;
+    }
+
+    .final-link-box.pos-2 {
+      position: fixed;
+      bottom: 52px;
+      left: 26px;
+      z-index: 99;
+    }
+
+    .final-link-box.pos-3 {
+      position: fixed;
+      top: 52px;
+      left: 26px;
+      z-index: 99;
+    }
+
+    .final-link-box.pos-4 {
+      position: fixed;
+      bottom: 52px;
+      right: 26px;
+      z-index: 99;
+    }
+
+    .final-link-box.pos-5 {
+      position: fixed;
+      bottom: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+    }
+
+    .final-link-box.ready {
+      position: relative;
+      top: auto;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #a8524a, #7d3630);
+    }
+
+    .page-spacer {
+      min-height: 20px;
+    }
+
     .tap-zone-next,
     .tap-zone-prev {
       position: absolute;
       top: 70px;
       bottom: 70px;
-      width: 28%;
+      width: 24%;
       z-index: 15;
       cursor: pointer;
     }
-    .tap-zone-next { left: 0; }  /* في الكتاب العربي اليسار يقلب للتالي */
-    .tap-zone-prev { right: 0; } /* واليمين يرجع للسابق */
+    .tap-zone-next { left: 0; }
+    .tap-zone-prev { right: 0; }
 
-    /* تلميح بسيط يظهر في أول صفحة فقط */
-    .swipe-hint {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 12px;
-      color: var(--text-soft);
-      opacity: 0.75;
-      z-index: 25;
+    .tap-zone-next.locked,
+    .tap-zone-prev.locked {
       pointer-events: none;
-      animation: fadeHint 3s ease-in-out infinite;
     }
 
     @keyframes heartbeat {
@@ -310,11 +372,6 @@
       25% { transform: scale(1.15); }
       50% { transform: scale(1); }
       75% { transform: scale(1.1); }
-    }
-
-    @keyframes fadeHint {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 0.9; }
     }
 
     @media (max-width: 480px) {
@@ -326,14 +383,11 @@
       }
       .page {
         border-radius: 0;
-        padding: 22px 20px 20px;
+        padding: 24px 20px 22px;
       }
       .slide-text {
-        font-size: 21px;
+        font-size: 21.5px;
         line-height: 1.95;
-      }
-      .swipe-hint {
-        display: none;
       }
     }
   </style>
@@ -345,46 +399,59 @@
   <div class="book-wrapper" id="bookWrapper">
     <div class="book-spine"></div>
 
-    <!-- مناطق لمس لتقليب الصفحة مثل الكتاب -->
-    <div class="tap-zone-next" onclick="flipNext()" aria-label="الصفحة التالية"></div>
-    <div class="tap-zone-prev" onclick="flipPrev()" aria-label="الصفحة السابقة"></div>
+    <div class="tap-zone-next" id="tapNext" onclick="manualNext()"></div>
+    <div class="tap-zone-prev" id="tapPrev" onclick="manualPrev()"></div>
 
     <div class="book" id="book">
 
-      <!-- الصفحة 1: الغلاف -->
-      <div class="page" style="z-index: 7; background: linear-gradient(155deg, #fbf8f3 0%, #f1e8dc 55%, #e7dac8 100%);">
+      <!-- الغلاف الأمامي (بدون تاريخ) -->
+      <div class="page cover-page" style="z-index: 9; background: linear-gradient(155deg, #f8f1e7 0%, #eadbc8 55%, #decab2 100%);">
+        <div class="page-bg">
+          <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
+            <defs><radialGradient id="pG0" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="65%" stop-color="#f4e9db"/><stop offset="100%" stop-color="#d4be9f"/></radialGradient></defs>
+            <path d="M-10 120 C80 90, 140 160, 180 70" stroke="#9e8062" stroke-width="1.6" opacity="0.65"/>
+            <ellipse cx="90" cy="115" rx="26" ry="18" fill="url(#pG0)" transform="rotate(-20 90 115)"/>
+            <circle cx="90" cy="115" r="5" fill="#8c6a4a"/>
+            <path d="M440 650 C340 680, 290 600, 240 690" stroke="#9e8062" stroke-width="1.6" opacity="0.65"/>
+            <ellipse cx="330" cy="645" rx="28" ry="20" fill="url(#pG0)" transform="rotate(15 330 645)"/>
+            <circle cx="330" cy="645" r="5" fill="#8c6a4a"/>
+            <circle cx="215" cy="380" r="145" stroke="#8c6a4a" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="progress-bar-container"></div>
+        <div class="page-content">
+          <h1 class="cover-title">إلى نور.. <span class="heart-pulse">❤️</span></h1>
+          <div class="divider"></div>
+          <div class="cover-sub">عام جديد وانتي بخير</div>
+          <button class="open-btn" onclick="openBook()">افتح الكتاب</button>
+        </div>
+        <div class="page-spacer"></div>
+      </div>
+
+      <!-- الصفحة 1 -->
+      <div class="page" style="z-index: 8; background: linear-gradient(155deg, #fbf8f3 0%, #f1e8dc 55%, #e7dac8 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG1" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#f4e9db"/><stop offset="100%" stop-color="#d9c3ab"/></radialGradient></defs>
             <path d="M40 -10 C90 30, 140 10, 170 -15" stroke="#b0967a" stroke-width="1.5"/>
             <circle cx="95" cy="15" r="14" fill="url(#pG1)" opacity="0.85"/>
-            <circle cx="130" cy="10" r="10" fill="url(#pG1)" opacity="0.75"/>
             <path d="M-10 770 C40 700, 110 680, 130 630 C110 590, 60 580, 0 610" stroke="#b0967a" stroke-width="1.8"/>
             <ellipse cx="65" cy="650" rx="32" ry="22" fill="url(#pG1)" transform="rotate(-15 65 650)"/>
-            <ellipse cx="105" cy="690" rx="24" ry="18" fill="url(#pG1)" transform="rotate(20 105 690)"/>
             <circle cx="65" cy="650" r="6" fill="#8c6a4a"/>
-            <circle cx="340" cy="220" r="140" stroke="#8c6a4a" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.12"/>
           </svg>
         </div>
         <div class="progress-bar-container"></div>
         <div class="header-monogram"><div class="monogram-symbol">نور</div></div>
         <div class="page-content">
-          <h1 class="slide-title">إلى نور.. <span class="heart-pulse">❤️</span></h1>
-          <div class="divider"></div>
           <p class="slide-text">
             عام جديد وانتي بخير يا نور وعسى هالسنة تكون سنة فرح وسعادة عليج وتكون أحلى من كل السنين اللي راحت..
           </p>
-          <div class="date-stamp">2026 . 12 . 26</div>
         </div>
-        <div class="page-footer">
-          <button class="btn" disabled>السابق</button>
-          <span class="page-number">1 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
       <!-- الصفحة 2 -->
-      <div class="page" style="z-index: 6; background: linear-gradient(160deg, #fbf9f4 0%, #ede3d5 60%, #e2d3be 100%);">
+      <div class="page" style="z-index: 7; background: linear-gradient(160deg, #fbf9f4 0%, #ede3d5 60%, #e2d3be 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG2" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#f3e7d6"/><stop offset="100%" stop-color="#d6c0a5"/></radialGradient></defs>
@@ -400,25 +467,19 @@
             وعسى ربي يحقق لج كل اللي تتمنينه ويعوضج عن كل تعب بفرحة تنسيج كل شي..
           </p>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">2 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
       <!-- الصفحة 3 -->
-      <div class="page" style="z-index: 5; background: linear-gradient(150deg, #fdfbfa 0%, #f1e9dd 50%, #e5d7c4 100%);">
+      <div class="page" style="z-index: 6; background: linear-gradient(150deg, #fdfbfa 0%, #f1e9dd 50%, #e5d7c4 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG3" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f5ede0"/><stop offset="100%" stop-color="#dfcfb8"/></radialGradient></defs>
             <path d="M440 -10 C360 40, 340 120, 380 180" stroke="#a68a6d" stroke-width="1.6"/>
             <ellipse cx="370" cy="65" rx="22" ry="16" fill="url(#pG3)" transform="rotate(-20 370 65)"/>
-            <ellipse cx="340" cy="100" rx="16" ry="12" fill="url(#pG3)" transform="rotate(15 340 100)"/>
             <circle cx="370" cy="65" r="4" fill="#8c6a4a"/>
             <path d="M-10 740 C60 700, 120 660, 110 590" stroke="#a68a6d" stroke-width="1.6"/>
             <ellipse cx="60" cy="660" rx="25" ry="18" fill="url(#pG3)" transform="rotate(35 60 660)"/>
-            <ellipse cx="100" cy="610" rx="18" ry="14" fill="url(#pG3)" transform="rotate(-15 100 610)"/>
             <circle cx="60" cy="660" r="5" fill="#8c6a4a"/>
             <rect x="44" y="150" width="342" height="440" rx="20" stroke="#8c6a4a" stroke-width="0.7" stroke-dasharray="3 5" fill="none" opacity="0.1"/>
           </svg>
@@ -430,22 +491,17 @@
             يمكن تمر الأيام وتتغير وايد أشياء وتتبدل الأماكن والظروف، بس في أشخاص وجودهم يظل حلو بالقلب مهما مرت الأيام وانتي من هالأشخاص اللي أتمنى أشوفهم دايم بخير وسعادة.
           </p>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">3 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
       <!-- الصفحة 4 -->
-      <div class="page" style="z-index: 4; background: linear-gradient(165deg, #faf7f2 0%, #efe6d8 55%, #e4d5be 100%);">
+      <div class="page" style="z-index: 5; background: linear-gradient(165deg, #faf7f2 0%, #efe6d8 55%, #e4d5be 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG4" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#fff"/><stop offset="65%" stop-color="#f2e6d5"/><stop offset="100%" stop-color="#d6be9f"/></radialGradient></defs>
             <ellipse cx="215" cy="380" rx="168" ry="255" stroke="#c5a37f" stroke-width="1" stroke-dasharray="4 4" fill="none" opacity="0.25"/>
-            <ellipse cx="215" cy="380" rx="178" ry="265" stroke="#8c6a4a" stroke-width="0.6" fill="none" opacity="0.12"/>
-            <g transform="translate(55, 360) scale(0.9)"><circle cx="0" cy="0" r="16" fill="url(#pG4)"/><ellipse cx="12" cy="-8" rx="8" ry="14" fill="url(#pG4)"/><ellipse cx="-12" cy="8" rx="8" ry="14" fill="url(#pG4)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
-            <g transform="translate(375, 390) scale(0.9)"><circle cx="0" cy="0" r="16" fill="url(#pG4)"/><ellipse cx="-12" cy="-8" rx="8" ry="14" fill="url(#pG4)"/><ellipse cx="12" cy="8" rx="8" ry="14" fill="url(#pG4)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
+            <g transform="translate(55, 360) scale(0.9)"><circle cx="0" cy="0" r="16" fill="url(#pG4)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
+            <g transform="translate(375, 390) scale(0.9)"><circle cx="0" cy="0" r="16" fill="url(#pG4)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
           </svg>
         </div>
         <div class="progress-bar-container"></div>
@@ -455,22 +511,16 @@
             الحمدلله إني وصلت لفرحة كنت أنتظرها وتخرجت، واليوم كل اللي أتمناه إني أشوفج توصلين لنفس هالفرحة وأشوفج متخرجة وأفرح فيج وأبارك لج من كل قلبي، وعسى ما يكون بعيد هاليوم اللي أشوفج فيه تحققين حلمج وتوصلين لكل اللي تبينه.
           </p>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">4 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
       <!-- الصفحة 5 -->
-      <div class="page" style="z-index: 3; background: linear-gradient(145deg, #fbf8f4 0%, #eddcc8 55%, #dfceb7 100%);">
+      <div class="page" style="z-index: 4; background: linear-gradient(145deg, #fbf8f4 0%, #eddcc8 55%, #dfceb7 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG5" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="60%" stop-color="#f5eadd"/><stop offset="100%" stop-color="#d4bd9e"/></radialGradient></defs>
             <path d="M215 760 C180 690, 250 690, 215 620" stroke="#8c6a4a" stroke-width="1.8"/>
             <g transform="translate(215, 650) scale(1.25)"><ellipse cx="0" cy="0" rx="35" ry="24" fill="url(#pG5)"/><ellipse cx="-20" cy="-12" rx="22" ry="16" fill="url(#pG5)" transform="rotate(-30 -20 -12)"/><ellipse cx="20" cy="-12" rx="22" ry="16" fill="url(#pG5)" transform="rotate(30 20 -12)"/><circle cx="0" cy="-8" r="6" fill="#8c6a4a"/></g>
-            <path d="M120 615 Q90 565 120 535 Q135 565 120 615" fill="#e5d4be" opacity="0.75"/>
-            <path d="M310 615 Q340 565 310 535 Q295 565 310 615" fill="#e5d4be" opacity="0.75"/>
           </svg>
         </div>
         <div class="progress-bar-container"></div>
@@ -480,27 +530,20 @@
             أتمنى لج من الله أيام ما فيها إلا الفرح وراحة البال والتوفيق، وإن كل دعوة بقلبج تتحقق، وإن ربي يبعد عنج كل ضيقة ويعطيج أضعاف السعادة اللي تستاهلينها.
           </p>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">5 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
       <!-- الصفحة 6 -->
-      <div class="page" style="z-index: 2; background: linear-gradient(155deg, #fcfaf6 0%, #f0e6d9 60%, #e6d8c4 100%);">
+      <div class="page" style="z-index: 3; background: linear-gradient(155deg, #fcfaf6 0%, #f0e6d9 60%, #e6d8c4 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG6" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f4e8d8"/><stop offset="100%" stop-color="#d9c3a8"/></radialGradient></defs>
             <path d="M110 200 C80 280, 80 480, 130 550 C180 620, 250 620, 300 550 C350 480, 350 280, 320 200" stroke="#a08264" stroke-width="1.2" stroke-dasharray="1 3" fill="none" opacity="0.5"/>
             <circle cx="100" cy="230" r="10" fill="url(#pG6)"/>
             <circle cx="85" cy="360" r="12" fill="url(#pG6)"/>
-            <circle cx="105" cy="490" r="10" fill="url(#pG6)"/>
             <circle cx="330" cy="230" r="10" fill="url(#pG6)"/>
             <circle cx="345" cy="360" r="12" fill="url(#pG6)"/>
-            <circle cx="325" cy="490" r="10" fill="url(#pG6)"/>
             <circle cx="215" cy="590" r="11" fill="url(#pG6)"/>
-            <circle cx="215" cy="590" r="3" fill="#8c6a4a"/>
           </svg>
         </div>
         <div class="progress-bar-container"></div>
@@ -510,52 +553,108 @@
             وأتمنى تبقين بحياتي وتدوم هالمحبة بينا وما تغيرنا الأيام ولا تشغلنا الدنيا عن بعض، لأن في أشخاص وجودهم بحد ذاته نعمة وأنا أتمنى هالنعمة تدوم.
           </p>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">6 / 7</span>
-          <button class="btn btn-primary" onclick="flipNext()">التالي</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
-      <!-- الصفحة 7: الخاتمة -->
-      <div class="page" style="z-index: 1; background: linear-gradient(160deg, #fbf7f2 0%, #f2e7d8 50%, #e9dbc7 100%);">
+      <!-- الصفحة 7 -->
+      <div class="page" style="z-index: 2; background: linear-gradient(160deg, #fbf7f2 0%, #f2e7d8 50%, #e9dbc7 100%);">
         <div class="page-bg">
           <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
             <defs><radialGradient id="pG7" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="65%" stop-color="#f5ede0"/><stop offset="100%" stop-color="#d4be9f"/></radialGradient></defs>
-            <g transform="translate(60, 110) scale(0.85)"><circle cx="0" cy="0" r="14" fill="url(#pG7)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
-            <g transform="translate(370, 110) scale(0.85)"><circle cx="0" cy="0" r="14" fill="url(#pG7)"/><circle cx="0" cy="0" r="3" fill="#8c6a4a"/></g>
             <g transform="translate(215, 630) scale(1.3)"><circle cx="0" cy="0" r="24" fill="url(#pG7)"/><ellipse cx="-22" cy="-8" rx="16" ry="24" fill="url(#pG7)"/><ellipse cx="22" cy="-8" rx="16" ry="24" fill="url(#pG7)"/><circle cx="0" cy="0" r="5" fill="#8c6a4a"/></g>
-            <path d="M215 170 C215 167 210 162 203 162 C194 162 192 170 198 177 L215 192 L232 177 C238 170 236 162 227 162 C220 162 215 167 215 170 Z" fill="#a8524a" opacity="0.35"/>
           </svg>
         </div>
         <div class="progress-bar-container"></div>
         <div class="header-monogram"><div class="monogram-symbol">نور</div></div>
         <div class="page-content">
           <p class="slide-text">
-            كل عام وانتي بخير يا نور وعسى أشوفج بأعلى المراتب وأفرح فيج وبكل إنجاز تحققينه..
+            كل عام وانتي بخير يا نور وعسى أشوفج بأعلى المراتب وأفرح فيج وبكل إنجاز تحققينه وعسى كل أعوامج فرح وسعادة..
           </p>
-          <div class="divider"></div>
-          <p class="slide-text">وعسى كل أعوامج فرح وسعادة</p>
+        </div>
+        <div class="page-spacer"></div>
+      </div>
+
+      <!-- الغلاف النهائي مع الزر التفاعلي -->
+      <div class="page cover-page" style="z-index: 1; background: linear-gradient(155deg, #f8f1e7 0%, #eadbc8 55%, #decab2 100%);">
+        <div class="page-bg">
+          <svg viewBox="0 0 430 760" fill="none" style="width:100%; height:100%;">
+            <defs><radialGradient id="pG8" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="65%" stop-color="#f4e9db"/><stop offset="100%" stop-color="#d4be9f"/></radialGradient></defs>
+            <path d="M215 160 C215 157 210 152 203 152 C194 152 192 160 198 167 L215 182 L232 167 C238 160 236 152 227 152 C220 152 215 157 215 160 Z" fill="#a8524a" opacity="0.35"/>
+            <g transform="translate(215, 620) scale(1.2)"><circle cx="0" cy="0" r="22" fill="url(#pG8)"/><circle cx="0" cy="0" r="5" fill="#8c6a4a"/></g>
+          </svg>
+        </div>
+        <div class="progress-bar-container"></div>
+        <div class="page-content">
           <div class="slide-highlight">يا أجمل نور <span class="heart-pulse">❤️</span></div>
+          <div class="divider"></div>
           <div class="date-stamp">HAPPY NEW YEAR</div>
+
+          <div id="smileMessage" class="smile-message"></div>
+
+          <div class="btn-playground">
+            <a id="finalLinkBox" href="https://vt.tiktok.com/ZStRuBvFJ/" target="_blank" rel="noopener noreferrer" class="final-link-box" onclick="return handleFinalClick(event)">
+              اضغطي هون
+            </a>
+          </div>
         </div>
-        <div class="page-footer">
-          <button class="btn" onclick="flipPrev()">السابق</button>
-          <span class="page-number">7 / 7</span>
-          <button class="btn btn-primary" onclick="restartBook()">إعادة</button>
-        </div>
+        <div class="page-spacer"></div>
       </div>
 
     </div>
   </div>
 
-  <div class="swipe-hint">اسحب أو اضغط على طرف الصفحة لتقليب الكتاب</div>
-
   <script>
     const pages = document.querySelectorAll('.page');
+    const tapNext = document.getElementById('tapNext');
+    const tapPrev = document.getElementById('tapPrev');
     let currentIndex = 0;
+    let isOpened = false;
+    let isFinalLocked = false; // قفل التقليب أثناء حركة الزر
 
-    // بناء أشرطة التقدم داخل كل صفحة
+    let clickCount = 0;
+    const smileMessages = [
+      'ابتسمي عشان يفتح',
+      'لا أكثر نور مو جذييي',
+      'أكثررر ابتسمي',
+      'أكثررر أكثررر ابتسمي',
+      'يا حلاتج والله، زيديها شوي',
+      'دايمهه هالابتسامة ❤️'
+    ];
+
+    function setNavigationLock(locked) {
+      isFinalLocked = locked;
+      tapNext.classList.toggle('locked', locked);
+      tapPrev.classList.toggle('locked', locked);
+    }
+
+    function handleFinalClick(e) {
+      const btn = document.getElementById('finalLinkBox');
+      const msg = document.getElementById('smileMessage');
+
+      if (clickCount < 6) {
+        e.preventDefault();
+        msg.textContent = smileMessages[clickCount];
+        clickCount++;
+
+        btn.classList.remove('pos-1', 'pos-2', 'pos-3', 'pos-4', 'pos-5', 'ready');
+
+        if (clickCount < 6) {
+          setNavigationLock(true); // منع الرجوع أو السحب أثناء حركة الزر
+          btn.classList.add(`pos-${clickCount}`);
+          btn.textContent = 'هون';
+        } else {
+          // المرة السادسة: يرجع مكانه الأصلي ويفك القفل
+          btn.classList.add('ready');
+          btn.textContent = 'اضغطي هون يلا';
+          setNavigationLock(false);
+        }
+        return false;
+      }
+
+      return true;
+    }
+
+    // بناء أشرطة التقدم العلوية
     pages.forEach((page, pageIdx) => {
       const bar = page.querySelector('.progress-bar-container');
       for (let i = 0; i < pages.length; i++) {
@@ -569,7 +668,13 @@
       }
     });
 
+    function openBook() {
+      isOpened = true;
+      flipNext();
+    }
+
     function flipNext() {
+      if (isFinalLocked) return;
       if (currentIndex < pages.length - 1) {
         pages[currentIndex].classList.add('flipped');
         currentIndex++;
@@ -577,22 +682,24 @@
     }
 
     function flipPrev() {
+      if (isFinalLocked) return;
       if (currentIndex > 0) {
         currentIndex--;
         pages[currentIndex].classList.remove('flipped');
       }
     }
 
-    function restartBook() {
-      for (let i = pages.length - 1; i >= 0; i--) {
-        setTimeout(() => {
-          pages[i].classList.remove('flipped');
-        }, (pages.length - 1 - i) * 110);
-      }
-      currentIndex = 0;
+    function manualNext() {
+      if (!isOpened || isFinalLocked) return;
+      flipNext();
     }
 
-    // دعم السحب (Swipe) بالإصبع على الجوال مثل تقليب صفحات الكتاب
+    function manualPrev() {
+      if (!isOpened || isFinalLocked) return;
+      flipPrev();
+    }
+
+    // السحب بالإصبع (Swipe)
     const bookWrapper = document.getElementById('bookWrapper');
     let startX = 0;
 
@@ -601,19 +708,13 @@
     }, { passive: true });
 
     bookWrapper.addEventListener('touchend', (e) => {
+      if (!isOpened || isFinalLocked) return;
       const diff = e.changedTouches[0].screenX - startX;
       if (Math.abs(diff) > 40) {
-        // في الكتاب العربي: السحب لليمين يقلب الصفحة الحالية وتظهر التي بعدها
         if (diff > 0) flipNext();
         else flipPrev();
       }
     }, { passive: true });
-
-    // دعم الكيبورد للكمبيوتر
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') flipNext();
-      if (e.key === 'ArrowRight') flipPrev();
-    });
 
     // جزيئات ذهبية ناعمة في الخلفية
     const canvas = document.getElementById('particles-canvas');
